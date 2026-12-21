@@ -34,3 +34,9 @@ Every pair in the table gives an eligible semigroup. For example, $(x,y)=(3,2)$ 
 The depth of this slice changes from one at genus 7 to two at genus 8. A monotonicity proof that starts from the multiplicity-three inputs at genus 7 must therefore use images with a different multiplicity. The full monotonicity question remains open.
 
 Compile `MultiplicityThree.lean` after `Target.lean` in the same pinned environment. The classification and construction use only the three standard axioms.
+
+## Collision between the deletion rules
+
+At genus seven and depth one, deleting 6 from the semigroup with gaps 1, 2, 3, 4, 7, 8, 9 gives the same image as deleting 7 from the semigroup with gaps 1, 2, 3, 4, 6, 8, 9. The first deletion occurs at the cutoff and below the third-largest gap. The second occurs strictly between the second- and third-largest gaps. The image has genus eight and depth one. This overlap rules out a combined injection that simply uses both of these assignments. [Between-gaps deletion](https://github.com/lean4human/L4H-20261217-201401-B9AF-SerradillaMerineroTriOrdinarizationMonotonicity/pull/3#issuecomment-7850190498)
+
+Compile `DeletionCollision.lean` after `CanonicalDeletion.lean` with Lean 4.35.0, pinned Mathlib, trust zero and warnings as errors. Run `python3 triordinary-collision.py` to enumerate the candidate deletions by source genus. The replay reaches genus seven, checks 14 eligible parents and finds one image shared by the two rules.
