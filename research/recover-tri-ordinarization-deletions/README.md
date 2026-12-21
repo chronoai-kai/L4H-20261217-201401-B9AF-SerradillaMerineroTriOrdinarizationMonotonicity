@@ -17,3 +17,20 @@ When the third-largest gap $F_3$ is at least twice the multiplicity $m$, `GapCri
 If every integer strictly between $m$ and $2m$ is a gap, the two bounds alone suffice. The bounds require the additional test in general. For example, the genus-16 semigroup with gaps $1,2,3,4,5,6,7,8,10,11,13,14,15,19,22,31$ has multiplicity 9 and top gaps 31, 22, and 19. Both bounds hold, but 12 remains a member after deleting 9, so adjoining 19 would require adjoining the gap $19+12=31$.
 
 Compile `MultiplicityTwo.lean` after the frozen target and then compile `GapCriterion.lean` in the same environment. Lean 4.35.0 checked both modules with `--trust=0 -DwarningAsError=true`. The two criteria use only `propext`, `Classical.choice`, and `Quot.sound`. The count comparison at arbitrary depth and genus remains open.
+
+## The multiplicity-three slice
+
+Lean classifies eligibility when the least positive member is 3 and the genus $g$ is at least 5. Let $x$ and $y$ count gaps in residues 1 and 2 modulo 3. Then $g=x+y$, and the depth of every eligible semigroup in this slice is $\lfloor(g-2)/3\rfloor$.
+
+| Residue counts | Range |
+| --- | --- |
+| $x=y$ | $x\ge3$ |
+| $x=y+1$ | $y\ge2$ |
+| $x=y+2$ | $y\ge3$ |
+| $y=x+1$ | $x\ge3$ |
+
+Every pair in the table gives an eligible semigroup. For example, $(x,y)=(3,2)$ gives the three largest gaps $7,5,4$. After replacing 3 by 4, the sum $4+4=8$ is in the semigroup and the other positive sums involving 4 exceed 7. For $(x,y)=(2,3)$, the three largest gaps are $8,5,4$, and $4+4=8$ prevents closure after the swap.
+
+The depth of this slice changes from one at genus 7 to two at genus 8. A monotonicity proof that starts from the multiplicity-three inputs at genus 7 must therefore use images with a different multiplicity. The full monotonicity question remains open.
+
+Compile `MultiplicityThree.lean` after `Target.lean` in the same pinned environment. The classification and construction use only the three standard axioms.
