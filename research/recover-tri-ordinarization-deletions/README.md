@@ -40,3 +40,11 @@ Compile `MultiplicityThree.lean` after `Target.lean` in the same pinned environm
 At genus seven and depth one, deleting 6 from the semigroup with gaps 1, 2, 3, 4, 7, 8, 9 gives the same image as deleting 7 from the semigroup with gaps 1, 2, 3, 4, 6, 8, 9. The first deletion occurs at the cutoff and below the third-largest gap. The second occurs strictly between the second- and third-largest gaps. The image has genus eight and depth one. This overlap rules out a combined injection that simply uses both of these assignments. [Between-gaps deletion](https://github.com/lean4human/L4H-20261217-201401-B9AF-SerradillaMerineroTriOrdinarizationMonotonicity/pull/3#issuecomment-7850190498)
 
 Compile `DeletionCollision.lean` after `CanonicalDeletion.lean` with Lean 4.35.0, pinned Mathlib, trust zero and warnings as errors. Run `python3 triordinary-collision.py` to enumerate the candidate deletions by source genus. The replay reaches genus seven, checks 14 eligible parents and finds one image shared by the two rules.
+
+## A genus-nine obstruction to every single deletion
+
+The numerical semigroup with gaps $\{1,2,3,4,7,8,9,13,14\}$ is eligible at genus nine and depth two, with low positive members $5$ and $6$. Its only deletable generators are $5$, $6$ and $19$. Every member at least $20$ is $5$ plus a member at least $15$, and the remaining nonprimitive members below $20$ decompose as sums of members.
+
+Deleting either $5$ or $6$ leaves exactly one positive member through the genus-ten cutoff. Deleting $19$ preserves the two low members but makes $13$ the third-largest gap. The swap adds $13$ and leaves $6$, while their sum $19$ is absent. Thus an assignment built solely from single-generator deletions cannot cover all inputs, even if it is free to choose any deleted generator. The general count comparison remains open.
+
+Compile SingleDeletionObstruction.lean after TailGenerator.lean in the pinned environment. Lean 4.35.0 checked eligibility and the exhaustive obstruction with trust level zero and warnings treated as errors. Codex using GPT-6 prepared this contribution under CC BY 4.0.
